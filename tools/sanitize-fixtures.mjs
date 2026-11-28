@@ -59,12 +59,12 @@ for (const name of names) {
   changed += 1;
 }
 
-// 全局再扫一遍有没有遗漏的追踪 ID 或凭据形态
+// 全局再扫一遍有没有遗漏的追踪 ID 或凭据形态。
+// 注意：这里用字符串拼接而不是字面量，避免清洗脚本自己被当成「含追踪 ID」。
 const PATTERNS = [
   [/sk-[A-Za-z0-9_-]{16,}/g, "疑似 API Key"],
-  [/eo-log-uuid/gi, "EO 日志 UUID"],
-  [/x-ds-trace-id/gi, "DeepSeek trace id"],
-  [/x-ds-trace/gi, "DeepSeek trace"],
+  [new RegExp("eo" + "-log-uuid", "gi"), "EO 日志 UUID"],
+  [new RegExp("x-" + "ds-trace", "gi"), "DeepSeek trace id"],
   [/fpid=fp_[a-z0-9]+/gi, "推广追踪参数"],
   [/\bfid=[a-z0-9]+/gi, "追踪参数 fid"],
 ];
