@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DeepSeek 搜索</title>
+    <link rel="stylesheet" href="search.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="search.html" title="新搜索">
+        <img src="icons/48.png" alt="" width="26" height="26" />
+        <span class="brand-name">DeepSeek</span>
+      </a>
+
+      <form id="query-form" class="query-form" autocomplete="off">
+        <input
+          id="query-input"
+          class="query-input"
+          type="search"
+          name="q"
+          placeholder="搜索"
+          aria-label="搜索"
+        />
+        <button id="ask-btn" class="btn btn-primary" type="submit">搜索</button>
+      </form>
+
+      <button id="settings-btn" class="btn btn-icon" type="button" title="设置">设置</button>
+    </header>
+
+    <!-- 搜索框下方的工具条：结果数 + 模式切换 -->
+    <div id="toolbar" class="toolbar" hidden>
+      <span id="result-count" class="result-count"></span>
+      <div class="toolbar-right">
+        <label class="switch" title="用更慢但更扎实的深度搜索">
+          <input id="thinking-toggle" type="checkbox" />
+          <span>深度搜索</span>
+        </label>
+        <select id="model-select" class="control-select" aria-label="模型"></select>
+      </div>
+    </div>
+
+    <main id="main" class="main">
+      <!-- 没配 Key -->
+      <section id="no-key-card" class="card callout" hidden>
+        <h2>先填一个 API Key</h2>
+        <p>这个扩展直接调用 DeepSeek 官方的联网搜索接口，需要你自己的 API Key。Key 只保存在本机浏览器里。</p>
+        <ol class="steps">
+          <li>打开 <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener noreferrer">platform.deepseek.com/api_keys</a> 创建一个 Key</li>
+          <li>点下面的按钮，把 Key 粘贴进设置页</li>
+          <li>点「测试连接」确认能用</li>
+        </ol>
+        <button id="open-options-btn" class="btn btn-primary" type="button">去设置</button>
+      </section>
+
+      <!-- 首页 -->
+      <section id="empty-state" class="empty-state">
+        <h1 class="empty-title">DeepSeek 搜索</h1>
+        <form id="hero-form" class="hero-form" autocomplete="off">
+          <input
+            id="hero-input"
+            class="hero-input"
+            type="search"
+            placeholder="输入问题，DeepSeek 联网检索后回答"
+            aria-label="搜索"
+          />
+          <button class="btn btn-primary hero-btn" type="submit">搜索</button>
+        </form>
+        <p class="engine-note">
+          从地址栏用：输入 <kbd>ds</kbd> 再按 <kbd>Tab</kbd>（或空格），然后打问题回车。
+          <br />
+          Edge 的「默认搜索引擎」只接受 http 开头的网址，装不了扩展页面，所以请用这个方式。
+        </p>
+      </section>
+
+      <!-- 结果页 -->
+      <section id="result-area" class="result-area" hidden>
+        <h1 id="current-question" class="current-question"></h1>
+
+        <!-- AI 摘要：可折叠，默认展开 -->
+        <section id="summary" class="summary">
+          <button id="summary-head" class="summary-head" type="button" aria-expanded="true">
+            <span id="summary-label" class="summary-label">AI 摘要</span>
+            <span id="summary-meta" class="summary-meta"></span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </button>
+
+          <div id="summary-body" class="summary-body">
+            <div id="thinking-panel" class="thinking-panel" hidden>
+              <button id="thinking-toggle-btn" class="thinking-head" type="button" aria-expanded="false">
+                <span id="thinking-label" class="thinking-label">深度搜索过程</span>
+                <span id="thinking-meta" class="thinking-meta"></span>
+                <span class="chevron" aria-hidden="true">›</span>
+              </button>
+              <div id="thinking-body" class="thinking-body" hidden></div>
+            </div>
+
+            <article id="answer" class="answer markdown" aria-live="polite" aria-busy="false"></article>
+
+            <div id="error-box" class="error-box" hidden>
+              <h2 id="error-title" class="error-title"></h2>
+              <p id="error-message" class="error-message"></p>
+              <details id="error-detail-wrap" class="error-detail" hidden>
+                <summary>技术细节</summary>
+                <pre id="error-detail"></pre>
+              </details>
+              <button id="retry-btn" class="btn btn-primary" type="button">重试</button>
+            </div>
+
+            <div id="summary-actions" class="summary-actions" hidden>
+              <button id="copy-btn" class="btn btn-sm" type="button">复制摘要</button>
+              <button id="regen-btn" class="btn btn-sm" type="button">重新生成</button>
+              <span id="usage-note" class="usage-note"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 搜索结果列表：这是搜索引擎的主体 -->
+        <section id="results" class="results" hidden>
+          <h2 class="section-label">相关结果</h2>
+          <ol id="results-list" class="results-list"></ol>
+        </section>
+
+        <p id="status-line" class="status-line" hidden></p>
+      </section>
+    </main>
+
+    <div id="status" class="sr-only" role="status" aria-live="polite"></div>
+
+    <script src="lib/deepseek.js"></script>
+    <script src="lib/markdown.js"></script>
+    <script src="lib/storage.js"></script>
+    <script src="search.js"></script>
+  </body>
+</html>

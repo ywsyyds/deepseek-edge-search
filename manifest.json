@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "DeepSeek 搜索",
+  "version": "1.0.0",
+  "description": "把地址栏变成 DeepSeek 联网搜索的入口：输入即搜索，流式答案 + 来源引用。",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAw9BEQSwZOkHYSDCUG+vOeWMz+ljRnOJsqckVduPmU0ORr5u7GUCLhbObsldeiw415wooDxl9U/qkfuujLxXbvVv5L/+rF2hrH1E6WYCBZb0i08vwHwGQjMU6UqYm8MF4QTaLAH5Gj20/27B53M5q1tdC/DbN/9EFitqmSdfNM5sPsTPyDtRQTzoZs8rx/ucCpTIT865V8hQ0begk9pNRk3LTLR0ApXmDKPpTRAqJnCnFVQJox/2K1O4Mo/UBFqSU3IU45bSfyc/4BJU+nHluxtfnw1oq/HuPK2Tf4VMv+20PBLP010pMJammwX3s+TZuFwlNWruahqMkg1c0V4FJTwIDAQAB",
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "omnibox": {
+    "keyword": "ds"
+  },
+  "action": {
+    "default_title": "DeepSeek 搜索",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "permissions": ["storage", "contextMenus"],
+  "host_permissions": ["https://api.deepseek.com/*"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"]
+}

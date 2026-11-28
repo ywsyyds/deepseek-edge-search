@@ -1,0 +1,27 @@
+# 依赖与构建产物（本项目零依赖，这里只是防止误提交）
+node_modules/
+package-lock.json
+
+# 测试与运行时的临时目录
+.tmp-smoke/
+*.log
+
+# 打包产物
+*.zip
+*.crx
+*.pem
+
+# 系统文件
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+
+# 本地个人配置：如果你把 API Key 写进了任何本地文件，别提交
+.env
+.env.local
+secrets.json

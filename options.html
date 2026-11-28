@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DeepSeek 搜索 · 设置</title>
+    <link rel="stylesheet" href="search.css" />
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body class="options-body">
+    <main class="options-main">
+      <header class="options-head">
+        <img src="icons/48.png" alt="" width="40" height="40" />
+        <div>
+          <h1>DeepSeek 搜索</h1>
+          <p class="subtitle">把 DeepSeek 的联网搜索接到地址栏上</p>
+        </div>
+      </header>
+
+      <section class="card">
+        <h2 class="card-title">API Key</h2>
+        <p class="hint">
+          从 <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener noreferrer">platform.deepseek.com/api_keys</a>
+          创建。Key 只保存在这台电脑的浏览器里，只会发给你下面填的接口地址。
+        </p>
+        <div class="field-row">
+          <input
+            id="api-key"
+            class="text-input"
+            type="password"
+            placeholder="sk-..."
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="API Key"
+          />
+          <button id="toggle-key-btn" class="btn" type="button">显示</button>
+        </div>
+        <p id="key-state" class="field-note"></p>
+
+        <div class="actions-row">
+          <button id="save-key-btn" class="btn btn-primary" type="button">保存</button>
+          <button id="test-btn" class="btn" type="button">测试连接</button>
+          <span id="test-result" class="test-result"></span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">搜索行为</h2>
+
+        <div class="field">
+          <label class="field-label" for="model-select">模型</label>
+          <select id="model-select" class="text-input"></select>
+          <p class="field-note">Flash 更快更便宜，适合日常搜索；V4 Pro 更擅长复杂问题。</p>
+        </div>
+
+        <div class="field">
+          <label class="switch-line" for="thinking-toggle">
+            <input id="thinking-toggle" type="checkbox" />
+            <span>
+              <span class="switch-title">深度思考</span>
+              <span class="switch-desc">先推理再回答。开启时联网搜索会变成深度搜索，更慢但更扎实。</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="field">
+          <label class="switch-line" for="read-url-toggle">
+            <input id="read-url-toggle" type="checkbox" />
+            <span>
+              <span class="switch-title">允许读取网页正文</span>
+              <span class="switch-desc">开启后模型可以打开搜索结果里的页面读全文，答案更准，但更耗时间。</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="safety-select">内容安全等级</label>
+          <select id="safety-select" class="text-input">
+            <option value="low">低</option>
+            <option value="medium">中</option>
+            <option value="high">高（默认）</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="base-url">接口地址</label>
+          <input
+            id="base-url"
+            class="text-input"
+            type="text"
+            placeholder="https://api.deepseek.com"
+            spellcheck="false"
+          />
+          <p class="field-note">
+            一般不用改。改成别的地址时，API Key 会被发到那个地址，请只填你信任的服务。
+          </p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">怎么用它搜索</h2>
+
+        <p class="hint">
+          Edge 的搜索引擎列表只接受 http/https 地址，不接受扩展页面地址。
+          所以「设为默认搜索引擎」这条路走不通，请用下面两种方式。
+        </p>
+
+        <div class="method">
+          <div class="method-title">方式一：地址栏关键字（推荐，零配置）</div>
+          <ol class="steps">
+            <li>在地址栏输入 <kbd>ds</kbd>，然后按 <kbd>Tab</kbd> 或空格。</li>
+            <li>地址栏会变成「搜索 DeepSeek」，接着输入问题，回车。</li>
+          </ol>
+          <p class="field-note">这是最接近「像百度那样用」的方式，一次设置都不需要。</p>
+        </div>
+
+        <div class="method">
+          <div class="method-title">方式二：右键搜索选中文字</div>
+          <p class="field-note">在任意网页选中文字 → 右键 → 「用 DeepSeek 搜索」。</p>
+        </div>
+
+        <div class="method">
+          <div class="method-title">方式三：把搜索页固定到任务栏</div>
+          <p class="field-note">
+            打开搜索页后，点地址栏右侧的「…」→ 应用 → 安装此站点为应用。
+            之后从任务栏一键打开，输入框自动聚焦，直接打字回车。
+          </p>
+        </div>
+
+        <div class="actions-row">
+          <button id="open-search-page-btn" class="btn btn-primary" type="button">打开搜索页</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">高级：自己搭一个中转页（可选）</h2>
+        <p class="hint">
+          如果你确实想让它成为真正的默认搜索引擎，你需要一个 https 地址。
+          下面这个地址供你参考：任何以 <code>?q=</code> 接收查询词、
+          然后跳转到扩展搜索页的页面都可以。
+        </p>
+        <div class="field">
+          <label class="field-label" for="engine-url">扩展搜索页地址（仅供自建中转页参考）</label>
+          <div class="field-row">
+            <input id="engine-url" class="text-input mono" type="text" readonly />
+            <button id="copy-engine-btn" class="btn" type="button">复制</button>
+          </div>
+          <p class="field-note">
+            这个地址不能在 Edge 的搜索引擎设置里直接使用（会被拒绝），
+            但可以放在你自己的 https 中转页里做跳转目标。
+          </p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">隐私</h2>
+        <ul class="plain-list">
+          <li>API Key 存在 <code>chrome.storage.local</code>，不上传、不同步、不写日志。</li>
+          <li>只在你按下搜索时，把你的问题发给上面配置的接口地址。</li>
+          <li>不收集浏览记录，不上报使用数据，没有第三方统计。</li>
+          <li>每次搜索的费用由你的 DeepSeek 账户承担。</li>
+        </ul>
+      </section>
+
+      <section class="card danger-zone">
+        <h2 class="card-title">清除数据</h2>
+        <p class="hint">删除保存在本机的 API Key 和全部设置。这个操作不能撤销。</p>
+        <button id="clear-btn" class="btn btn-danger" type="button">清除全部设置</button>
+      </section>
+
+      <footer class="options-foot">
+        <span>DeepSeek 搜索 · 非官方扩展，调用 DeepSeek 官方 API</span>
+      </footer>
+    </main>
+
+    <script src="lib/deepseek.js"></script>
+    <script src="lib/storage.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

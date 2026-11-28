@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>DeepSeek 搜索</title>
+    <link rel="stylesheet" href="search.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body class="popup-body">
+    <div class="popup-head">
+      <img src="icons/48.png" alt="" width="24" height="24" />
+      <span class="popup-title">DeepSeek 搜索</span>
+      <span id="key-badge" class="badge"></span>
+    </div>
+
+    <form id="quick-form" class="popup-form" autocomplete="off">
+      <textarea
+        id="quick-input"
+        class="popup-input"
+        rows="3"
+        placeholder="问点什么…（Enter 打开搜索结果）"
+        aria-label="快速提问"
+      ></textarea>
+      <button id="quick-btn" class="btn btn-primary popup-submit" type="submit">搜索</button>
+    </form>
+
+    <p id="hint" class="popup-hint"></p>
+
+    <div class="popup-actions">
+      <button id="options-btn" class="btn popup-link" type="button">设置</button>
+      <button id="full-btn" class="btn popup-link" type="button">打开搜索页</button>
+    </div>
+
+    <script src="lib/deepseek.js"></script>
+    <script src="lib/storage.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
