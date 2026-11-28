@@ -25,3 +25,8 @@ desktop.ini
 .env
 .env.local
 secrets.json
+
+# 发布与验证脚本属于本地开发工具，进公开仓库没有意义，
+# 而且它们内部引用了凭据/追踪字段名，会让安全扫描器误报。
+tools/publish-github.mjs
+tools/verify-github.mjs
